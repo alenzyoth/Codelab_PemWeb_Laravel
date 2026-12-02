@@ -4,12 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-// Model ini sudah LENGKAP - tidak perlu diubah.
-// Gunakan sebagai referensi format penulisan Model + relationship.
-
 class Book extends Model
 {
-    protected $fillable = ['title', 'author', 'is_available', 'member_id'];
+    protected $fillable = ['title', 'author', 'is_available', 'member_id', 'file_path'];
 
     protected $casts = [
         'is_available' => 'boolean',

@@ -5,11 +5,6 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-// TODO 7: Lengkapi Resource ini agar menampilkan data Member
-// beserta daftar buku yang sedang dipinjam (relasi 'books').
-//
-// Gunakan BookResource.php sebagai contoh format penulisan.
-
 class MemberResource extends JsonResource
 {
     public function toArray(Request $request): array
@@ -17,6 +12,8 @@ class MemberResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            // Relasi hasMany -> banyak data, jadi memakai collection().
+            // whenLoaded: field 'books' hanya muncul jika relasi sudah di-load (eager loading).
             'books' => BookResource::collection($this->whenLoaded('books')),
         ];
     }

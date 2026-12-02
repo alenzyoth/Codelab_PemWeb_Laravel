@@ -91,3 +91,59 @@ Bersihkan cache konfigurasi dengan:
 ```bash
 php artisan config:clear
 ```
+
+---
+
+## Modul 5 — Autentikasi JWT, Middleware, RBAC & File Upload
+
+Proyek ini dilanjutkan dari Modul 4. Kebutuhan tambahan: **PHP 8.3 atau lebih tinggi**.
+
+### Setup setelah clone
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan jwt:secret
+```
+
+Sesuaikan `DB_*` di `.env`, lalu:
+
+```bash
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
+```
+
+`migrate:fresh --seed` membuat seluruh tabel (termasuk kolom `users.role` dan `books.file_path`), data member, dan akun admin.
+
+### Akun admin (dibuat lewat seeder, hanya untuk development)
+
+| Email | Password | Role |
+|---|---|---|
+| admin@gmail.com | 11223344 | admin |
+
+Akun yang mendaftar lewat `POST /api/auth/register` selalu berperan `user`.
+
+### Hak akses endpoint
+
+| Endpoint | Public | user | admin |
+|---|---|---|---|
+| POST /api/auth/register, POST /api/auth/login | ✔ | ✔ | ✔ |
+| GET /api/books, GET /api/books/{book} | ✔ | ✔ | ✔ |
+| GET /api/auth/me, POST /api/auth/logout | ✖ | ✔ | ✔ |
+| POST, PATCH/PUT, DELETE /api/books | ✖ | ✖ (403) | ✔ |
+| GET, POST, PATCH/PUT, DELETE /api/members | ✖ | ✖ (403) | ✔ |
+| POST /api/members/{member}/borrow-book | ✖ | ✖ (403) | ✔ |
+| PATCH /api/members/{member}/return-book/{book} | ✖ | ✖ (403) | ✔ |
+
+Tanpa token: 401. Token valid tetapi role tidak berhak: 403.
+
+### Upload sampul buku
+
+`POST /api/books` memakai `form-data` (title, author, file_path bertipe File). Untuk memperbarui file lewat PATCH, kirim `POST` dengan tambahan field `_method` bernilai `PATCH`, karena PHP tidak membaca multipart pada method PATCH.
+
+### Halaman Blade
+
+Daftar buku versi HTML: `http://127.0.0.1:8000/books`.
+

@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-// TODO 1: Lengkapi migration ini agar table members
-// memiliki struktur yang sesuai untuk menyimpan data anggota perpustakaan.
+// Migration table members (TODO 1 sudah dilengkapi: kolom 'name').
 
 return new class extends Migration
 {
@@ -13,7 +12,10 @@ return new class extends Migration
     {
         Schema::create('members', function (Blueprint $table) {
             $table->id();
+
+            // TODO 1: kolom 'name' bertipe string untuk nama anggota
             $table->string('name');
+
             $table->timestamps();
         });
     }
